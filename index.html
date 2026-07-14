@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoClean — Универсальное биоразлагаемое средство для уборки</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #fff;
+        }
+        ul, ol { list-style: none; }
+        a { color: inherit; text-decoration: none; }
+        button { font-family: inherit; cursor: pointer; border: none; background: none; }
+        input { font-family: inherit; font-size: inherit; }
+
+        .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+        /* HEADER */
+        .header {
+            position: fixed; top: 0; left: 0; right: 0;
+            height: 64px; background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(8px); border-bottom: 1px solid #e5e7eb; z-index: 100;
+        }
+        .nav { display: flex; align-items: center; justify-content: space-between; height: 100%; }
+        .logo { font-size: 1.3rem; font-weight: 700; color: #16a34a; }
+        .header-btn {
+            display: inline-block; padding: 8px 20px; background: #16a34a; color: #fff;
+            font-weight: 600; font-size: 0.9rem; border-radius: 8px; border: none;
+        }
+        .header-btn:hover { background: #15803d; }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-block; padding: 14px 32px; font-weight: 600; font-size: 1rem;
+            border-radius: 10px; border: none; cursor: pointer; text-align: center;
+        }
+        .btn-green { background: #16a34a; color: #fff; }
+        .btn-green:hover { background: #15803d; }
+        .btn-outline { background: transparent; color: #16a34a; border: 2px solid #16a34a; }
+        .btn-outline:hover { background: #f0fdf4; }
+
+        /* HERO */
+        .hero {
+            padding: 130px 0 60px;
+            background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
+        }
+        .hero-inner { display: flex; align-items: center; gap: 40px; }
+        .hero-text { flex: 1; }
+        .hero-title { font-size: 2.5rem; font-weight: 800; line-height: 1.15; margin-bottom: 16px; letter-spacing: -0.02em; }
+        .hero-sub { font-size: 1.05rem; color: #555; margin-bottom: 28px; max-width: 500px; }
+        .hero-img { flex: 0 0 380px; }
+        .placeholder {
+            width: 100%; aspect-ratio: 4/5; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+            border: 2px dashed #86efac; border-radius: 16px; color: #16a34a; text-align: center;
+            padding: 24px; gap: 8px; font-size: 0.9rem;
+        }
+        .placeholder-sm { font-size: 0.75rem; color: #6b9b7a; }
+        .placeholder svg { width: 60px; height: 60px; opacity: 0.4; }
+
+        /* SECTIONS */
+        .section { padding: 72px 0; }
+        .section-title { font-size: 1.8rem; font-weight: 700; text-align: center; margin-bottom: 40px; }
+        .bg-light { background: #f8faf7; }
+        .bg-green { background: #f0fdf4; }
+
+        /* PROBLEM */
+        .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .card {
+            background: #fff; padding: 28px; border-radius: 14px; border: 1px solid #e5e7eb;
+        }
+        .card:hover { border-color: #86efac; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .card-icon {
+            width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;
+            background: #f0fdf4; color: #16a34a; border-radius: 10px; margin-bottom: 14px;
+        }
+        .card-icon svg { width: 24px; height: 24px; }
+        .card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 6px; }
+        .card p { font-size: 0.9rem; color: #555; line-height: 1.55; }
+
+        /* SOLUTION */
+        .solution-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+        .solution-text h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 14px; line-height: 1.3; }
+        .solution-text p { font-size: 0.95rem; color: #555; margin-bottom: 12px; line-height: 1.65; }
+        .check-list { margin-top: 20px; }
+        .check-list li {
+            display: flex; align-items: center; gap: 10px; font-size: 0.95rem; color: #333;
+            padding: 6px 0;
+        }
+        .check-list svg { width: 20px; height: 20px; color: #16a34a; flex-shrink: 0; }
+        .solution-img .placeholder { aspect-ratio: 4/3; }
+
+        /* ADVANTAGES */
+        .adv-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .adv-card {
+            background: #fff; padding: 28px 20px; border-radius: 14px; border: 1px solid #e5e7eb;
+            text-align: center;
+        }
+        .adv-card:hover { border-color: #86efac; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .adv-icon {
+            width: 52px; height: 52px; display: flex; align-items: center; justify-content: center;
+            background: #f0fdf4; color: #16a34a; border-radius: 12px; margin: 0 auto 12px;
+        }
+        .adv-icon svg { width: 24px; height: 24px; }
+        .adv-card h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 6px; }
+        .adv-card p { font-size: 0.85rem; color: #555; line-height: 1.5; }
+
+        /* AUDIENCE */
+        .aud-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .aud-card {
+            background: #fff; border: 1px solid #e5e7eb; border-radius: 14px;
+            padding: 28px 24px; display: flex; gap: 16px; align-items: flex-start;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .aud-card:hover { border-color: #86efac; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .aud-icon {
+            flex-shrink: 0; width: 48px; height: 48px; display: flex;
+            align-items: center; justify-content: center;
+            background: #f0fdf4; color: #16a34a; border-radius: 12px;
+        }
+        .aud-icon svg { width: 24px; height: 24px; }
+        .aud-body { flex: 1; min-width: 0; }
+        .aud-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 4px; color: #1a1a1a; }
+        .aud-card p { font-size: 0.88rem; color: #555; line-height: 1.5; }
+        .aud-wide { grid-column: span 2; }
+
+        /* ORDER */
+        .order-card {
+            max-width: 460px; margin: 0 auto; background: #fff; padding: 36px;
+            border-radius: 18px; box-shadow: 0 8px 24px rgba(0,0,0,0.07); border: 1px solid #dcfce7;
+        }
+        .order-card .section-title { margin-bottom: 8px; }
+        .order-sub { text-align: center; font-size: 0.9rem; color: #666; margin-bottom: 24px; }
+        .form-group { margin-bottom: 18px; }
+        .form-label { display: block; font-size: 0.85rem; font-weight: 500; margin-bottom: 5px; color: #333; }
+        .form-label span { color: #dc2626; }
+        .form-input {
+            width: 100%; padding: 11px 14px; font-size: 0.95rem; border: 1.5px solid #d1d5db;
+            border-radius: 8px; outline: none; transition: border-color 0.15s;
+        }
+        .form-input:focus { border-color: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,0.12); }
+        .form-input[aria-invalid="true"] { border-color: #dc2626; }
+        .form-error { display: none; font-size: 0.78rem; color: #dc2626; margin-top: 3px; }
+        .form-note { text-align: center; font-size: 0.72rem; color: #999; margin-top: 14px; }
+        .order-success { text-align: center; display: none; }
+        .order-success.show { display: block; }
+        .order-success h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 8px; }
+        .order-success p { font-size: 0.95rem; color: #555; margin-bottom: 20px; }
+        .success-icon {
+            width: 60px; height: 60px; display: flex; align-items: center; justify-content: center;
+            background: #dcfce7; color: #16a34a; border-radius: 50%; margin: 0 auto 16px;
+        }
+        .success-icon svg { width: 32px; height: 32px; }
+
+        /* FOOTER */
+        .footer { padding: 36px 0; background: #111; color: #aaa; text-align: center; }
+        .footer p { font-size: 0.85rem; margin-bottom: 6px; }
+        .footer small { font-size: 0.75rem; color: #666; }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .hero-img { flex: 0 0 300px; }
+            .adv-grid { grid-template-columns: repeat(2, 1fr); }
+            .aud-grid { grid-template-columns: repeat(2, 1fr); }
+            .aud-wide { grid-column: span 2; }
+        }
+        @media (max-width: 768px) {
+            .header-btn { display: none; }
+            .hero { padding: 100px 0 40px; }
+            .hero-inner { flex-direction: column-reverse; text-align: center; }
+            .hero-img { flex: none; width: 100%; max-width: 280px; }
+            .hero-sub { margin: 0 auto 28px; }
+            .hero-title { font-size: 1.8rem; }
+            .cards { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+            .solution-grid { grid-template-columns: 1fr; }
+            .adv-grid { grid-template-columns: 1fr; max-width: 340px; margin: 0 auto; }
+            .aud-grid { grid-template-columns: 1fr; }
+            .aud-wide { grid-column: span 1; }
+            .order-card { padding: 24px 18px; }
+            .section { padding: 56px 0; }
+        }
+        @media (max-width: 480px) {
+            .section { padding: 48px 0; }
+            .section-title { font-size: 1.5rem; }
+        }
+
+        /* LOADER */
+        .btn-loading .btn-text { display: none; }
+        .btn-loading .btn-loader { display: inline-block; }
+        .btn-loader {
+            display: none; width: 18px; height: 18px; border: 2px solid #fff;
+            border-right-color: transparent; border-radius: 50%; animation: spin 0.7s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <div class="container nav">
+        <a href="#" class="logo">EcoClean</a>
+        <a href="#order" class="header-btn">Купить сейчас</a>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container hero-inner">
+        <div class="hero-text">
+            <h1 class="hero-title">Чистота без компромиссов для семьи и природы</h1>
+            <p class="hero-sub">Универсальное биоразлагаемое средство: эффективно удаляет загрязнения, безопасно для детей и питомцев, заботится об окружении.</p>
+            <a href="#order" class="btn btn-green">Купить сейчас</a>
+        </div>
+        <div class="hero-img">
+            <div class="placeholder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714a2.25 2.25 0 00.659 1.591L19 14.5M14.25 3.104c.251.023.501.05.75.082M19 14.5l-1.341 4.023a2.25 2.25 0 01-2.134 1.477H8.475a2.25 2.25 0 01-2.134-1.477L5 14.5m14 0H5"/></svg>
+                <span>Фото продукта</span>
+                <small>Замените на фото с Unsplash / Pexels</small>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="section bg-light">
+    <div class="container">
+        <h2 class="section-title">Проблема</h2>
+        <div class="cards">
+            <div class="card">
+                <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg></div>
+                <h3>Агрессивная химия</h3>
+                <p>Обычные средства содержат хлор, фосфаты и агрессивные ПАВ. Они удаляют грязь, но остаются на поверхностях и попадают в воздух.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z"/><path d="M12 18a3.75 3.75 0 00.495-7.467 5.99 5.99 0 00-1.925 3.546 5.974 5.974 0 01-2.133-1A3.75 3.75 0 0012 18z"/></svg></div>
+                <h3>Риски для здоровья</h3>
+                <p>Пары и остатки средств могут вызывать аллергии, раздражение кожи и дыхательных путей — особенно у детей и животных.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418"/></svg></div>
+                <h3>Вред для природы</h3>
+                <p>Химикаты попадают в воду и почву, не разлагаются годами, вредят водным живым организмам и экосистемам.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">Решение</h2>
+        <div class="solution-grid">
+            <div class="solution-text">
+                <h3>Биоразлагаемая формула, которой можно доверять</h3>
+                <p>EcoClean создан на основе растительных компонентов. Формула быстро и полностью биодеградируется в природной среде, не накапливаясь в воде и почве.</p>
+                <p>Средство эффективно справляется с жиром, пятнами и загрязнениями на кухне, в ванной, на полу и других поверхностях — без агрессивной химии.</p>
+                <ul class="check-list">
+                    <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg> Эффективно удаляет загрязнения</li>
+                    <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg> Безопасно для детей и домашних животных</li>
+                    <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg> Полностью биоразлагаемый состав</li>
+                    <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg> Подходит для разных поверхностей</li>
+                    <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg> Удобно для ежедневной уборки</li>
+                </ul>
+            </div>
+            <div class="solution-img">
+                <div class="placeholder">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
+                    <span>Фото: чистый дом / уборка</span>
+                    <small>Замените на фото с Unsplash / Pexels</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ADVANTAGES -->
+<section class="section bg-light">
+    <div class="container">
+        <h2 class="section-title">Почему выбирают EcoClean</h2>
+        <div class="adv-grid">
+            <div class="adv-card">
+                <div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg></div>
+                <h3>Честный состав</h3>
+                <p>Раскрытый состав без скрытых компонентов. Без хлора, фосфатов и синтетических отдушек.</p>
+            </div>
+            <div class="adv-card">
+                <div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg></div>
+                <h3>Не тестируется на животных</h3>
+                <p>Мы заботимся о всех живых существах.</p>
+            </div>
+            <div class="adv-card">
+                <div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 7.5l-2.25-1.313M21 7.5v2.25m0-2.25l-2.25 1.313M3 7.5l2.25-1.313M3 7.5l2.25 1.313M3 7.5v2.25m9 3l2.25-1.313M12 12.75l-2.25-1.313M12 12.75V15m0 6.75l2.25-1.313M12 21.75V19.5m0 2.25l-2.25-1.313m0-16.875L12 2.25l2.25 1.313M21 14.25v2.25l-2.25 1.313m-13.5 0L3 16.5v-2.25"/></svg></div>
+                <h3>Экономичная упаковка</h3>
+                <p>Концентрат — один флакон заменяет несколько. Меньше пластика, меньше мусора.</p>
+            </div>
+            <div class="adv-card">
+                <div class="adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z"/><path d="M12 18a3.75 3.75 0 00.495-7.467 5.99 5.99 0 00-1.925 3.546 5.974 5.974 0 01-2.133-1A3.75 3.75 0 0012 18z"/></svg></div>
+                <h3>Приятный аромат</h3>
+                <p>Только натуральные эфирные масла. Без резкого химического запаха.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- AUDIENCE -->
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">Для кого подходит EcoClean</h2>
+        <div class="aud-grid">
+            <div class="aud-card">
+                <div class="aud-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0A5.971 5.971 0 006 15.75m12 0a5.971 5.971 0 00-.942 3.197m0 0A5.995 5.995 0 0112 19.25a5.995 5.995 0 01-5.058-2.772m0 0A5.971 5.971 0 016 12.75"/></svg></div>
+                <div class="aud-body">
+                    <h3>Молодые семьи</h3>
+                    <p>Безопасная уборка там, где ползают малыши и играют дети. Без токсичных испарений и агрессивных компонентов на полу и поверхностях.</p>
+                </div>
+            </div>
+            <div class="aud-card">
+                <div class="aud-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6.633 10.5c.806 0 1.533-.446 2.031-1.08a9.041 9.041 0 012.861-2.4c.723-.384 1.35-.956 1.653-1.715a4.498 4.498 0 00.322-1.672V3a.75.75 0 01.75-.75A2.25 2.25 0 0116.5 4.5c0 1.152-.26 2.243-.723 3.218-.266.558.107 1.282.725 1.282h3.126c1.026 0 1.945.694 2.054 1.715.045.422.068.85.068 1.285a11.95 11.95 0 01-2.649 7.521c-.388.482-.987.729-1.605.729H13.48a4.53 4.53 0 01-1.423-.23l-3.114-1.04a4.501 4.501 0 00-1.423-.23H5.904M14.25 9h2.25M5.904 18.75c.083.228.22.443.405.639l1.534 1.533a2.25 2.25 0 003.182 0l1.534-1.534c.185-.196.322-.411.405-.639M5.904 18.75V18"/></svg></div>
+                <div class="aud-body">
+                    <h3>Владельцы питомцев</h3>
+                    <p>Лапы и нос в безопасности — даже если питомец оближет пол. Биоразлагаемый состав без вредных остатков.</p>
+                </div>
+            </div>
+            <div class="aud-card">
+                <div class="aud-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418"/></svg></div>
+                <div class="aud-body">
+                    <h3>Эко-энтузиасты</h3>
+                    <p>Биоразлагаемый состав с минимальным экологическим следом. Прозрачная формула без скрытых компонентов.</p>
+                </div>
+            </div>
+            <div class="aud-card">
+                <div class="aud-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 12.75c1.148 0 2.278.08 3.383.237 1.037.146 1.866.966 1.866 2.013 0 3.728-2.35 6.75-5.25 6.75S6.75 18.728 6.75 15c0-1.046.83-1.867 1.866-2.013A24.204 24.204 0 0112 12.75zm0 0c2.883 0 5.647.508 8.207 1.44a23.91 23.91 0 01-1.152 3.214c-1.208 1.775-2.952 2.823-4.851 2.823-1.9-.001-3.643-1.05-4.85-2.823a23.9 23.9 0 01-1.153-3.214A23.85 23.85 0 0112 12.75z"/></svg></div>
+                <div class="aud-body">
+                    <h3>Аллергики и чувствительные</h3>
+                    <p>Минимальный риск раздражения — без агрессивных ПАВ, синтетических отдушек и красителей.</p>
+                </div>
+            </div>
+            <div class="aud-card aud-wide">
+                <div class="aud-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.25 12l8.954-8.955a1.126 1.126 0 011.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg></div>
+                <div class="aud-body">
+                    <h3>Все, кто хочет безопасной уборки</h3>
+                    <p>Простое решение для ежедневного ухода за домом — одно средство вместо нескольких, без лишних химикатов и лишних затрат.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ORDER -->
+<section class="section bg-green" id="order">
+    <div class="container">
+        <div class="order-card">
+            <h2 class="section-title">Оформить заказ</h2>
+            <p class="order-sub">Оставьте контакты — менеджер свяжется с вами в течение 15 минут.</p>
+
+            <form id="orderForm" novalidate>
+                <div class="form-group">
+                    <label class="form-label" for="name">Ваше имя <span>*</span></label>
+                    <input class="form-input" type="text" id="name" placeholder="Иван Иванов" required>
+                    <span class="form-error" id="nameErr"></span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="contact">Телефон или email <span>*</span></label>
+                    <input class="form-input" type="text" id="contact" placeholder="+7 (999) 123-45-67 или mail@mail.ru" required>
+                    <span class="form-error" id="contactErr"></span>
+                </div>
+                <button type="submit" class="btn btn-green" style="width:100%" id="submitBtn">
+                    <span class="btn-text">Купить сейчас</span>
+                    <span class="btn-loader"></span>
+                </button>
+                <p class="form-note">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных.</p>
+            </form>
+
+            <div class="order-success" id="successMsg">
+                <div class="success-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.5 12.75l6 6 9-13.5"/></svg>
+                </div>
+                <h3>Спасибо!</h3>
+                <p>Ваш заказ принят. Наш менеджер скоро свяжется с вами.</p>
+                <button class="btn btn-outline" id="resetBtn">Оформить ещё один заказ</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <p>EcoClean — универсальное биоразлагаемое средство для уборки.</p>
+    <small>Все заявления основаны на свойствах биоразлагаемых компонентов. Индивидуальная непереносимость возможна.</small>
+</footer>
+
+<script>
+(function(){
+    var form=document.getElementById('orderForm'),
+        success=document.getElementById('successMsg'),
+        btn=document.getElementById('submitBtn'),
+        reset=document.getElementById('resetBtn'),
+        nameIn=document.getElementById('name'),
+        contactIn=document.getElementById('contact'),
+        nameErr=document.getElementById('nameErr'),
+        contactErr=document.getElementById('contactErr');
+
+    var phone=/^[\+]?[(]?[0-9]{1,3}[)]?[-\s\.]?[(]?[0-9]{1,3}[)]?[-\s\.]?[0-9]{4,6}$/;
+    var email=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    function showErr(inp,err,msg){ inp.setAttribute('aria-invalid','true'); err.textContent=msg; err.style.display='block'; }
+    function clearErr(inp,err){ inp.removeAttribute('aria-invalid'); err.textContent=''; err.style.display='none'; }
+
+    nameIn.addEventListener('blur',function(){
+        var v=this.value.trim();
+        if(!v) showErr(this,nameErr,'Введите имя');
+        else if(v.length<2) showErr(this,nameErr,'Минимум 2 символа');
+        else clearErr(this,nameErr);
+    });
+
+    contactIn.addEventListener('blur',function(){
+        var v=this.value.trim();
+        if(!v) showErr(this,contactErr,'Укажите телефон или email');
+        else if(!phone.test(v)&&!email.test(v)) showErr(this,contactErr,'Введите корректный телефон или email');
+        else clearErr(this,contactErr);
+    });
+
+    nameIn.addEventListener('input',function(){ if(this.getAttribute('aria-invalid')==='true'&&this.value.trim().length>=2) clearErr(this,nameErr); });
+    contactIn.addEventListener('input',function(){ var v=this.value.trim(); if(this.getAttribute('aria-invalid')==='true'&&(phone.test(v)||email.test(v))) clearErr(this,contactErr); });
+
+    form.addEventListener('submit',function(e){
+        e.preventDefault();
+        var v1=nameIn.value.trim(), v2=contactIn.value.trim(), ok=true;
+        if(!v1){showErr(nameIn,nameErr,'Введите имя');ok=false;}else clearErr(nameIn,nameErr);
+        if(!v2){showErr(contactIn,contactErr,'Укажите телефон или email');ok=false;}
+        else if(!phone.test(v2)&&!email.test(v2)){showErr(contactIn,contactErr,'Введите корректный телефон или email');ok=false;}
+        else clearErr(contactIn,contactErr);
+        if(!ok)return;
+        btn.classList.add('btn-loading'); btn.disabled=true;
+        setTimeout(function(){ form.style.display='none'; success.classList.add('show'); },1200);
+    });
+
+    reset.addEventListener('click',function(){
+        form.reset(); form.style.display=''; success.classList.remove('show');
+        btn.classList.remove('btn-loading'); btn.disabled=false;
+        clearErr(nameIn,nameErr); clearErr(contactIn,contactErr);
+        nameIn.focus();
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+        a.addEventListener('click',function(e){
+            var id=this.getAttribute('href'); if(id==='#')return;
+            var t=document.querySelector(id);
+            if(t){e.preventDefault(); var h=document.querySelector('.header').offsetHeight; window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-h,behavior:'smooth'});}
+        });
+    });
+})();
+</script>
+</body>
+</html>
